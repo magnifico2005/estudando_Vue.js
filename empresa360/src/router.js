@@ -14,19 +14,21 @@ import Servico from './components/servicos/Servico.vue'
 import Indicadores from './components/servicos/Indicadores.vue'
 import Opcoes from './components/servicos/Opcoes.vue'
 import DashboardRodape from '@/components/dashboard/DashboardRodape.vue'
+import PaginaNaoEncontrada from './views/PaginaNaoEncontrada.vue'
 
 
 
 const routes = [
   {
     path: '/',
-    alias:"/app",
-    component: Site
+    component: Site,
+      alias: '/app', 
+      name:'home'
   },
 
   {
     path: '/home', // localhost:8080/home
-    name: 'home', 
+  //
     component: HomeView,
     children:[
    {path:'vendas' , component: VendasComponent , name:'vendas',
@@ -35,11 +37,11 @@ const routes = [
         path: 'leads', component: Leads, name:'leads',
       }, // localhost:8080/home/vendas/leads
       {
-        path: 'lead/:id', component: Lead, name: 'lead', alias :[ '/l/:id','/pessoa/:id', '/:id']
+        path: 'leads/:id', component: Lead, name: 'lead', alias :[ '/l/:id','/pessoa/:id', '/:id']
       }, // localhost:8080/home/vendas/leads/lead
         {
         path: 'contratos', component: Contratos , name:'contratos'
-      }, // localhost:8080/home/vendas/leads
+      }, // localhost:8080/home/vendas/contratos
              {
         path: '', component: VendasPadrao, name: 'vendaPadrao',
       } // localhost:8080/home/vendas
@@ -63,7 +65,17 @@ const routes = [
   {
     path: '/login', // localhost:8080/login
     component: LoginView
+  },
+  {path: '/redirecionamento-1', redirect: '/home/servicos'},
+  {path: '/redirecionamento-2', redirect: {name: 'leads'}},
+  {path: '/redirecionamento-3', redirect: '/home/vendas'},
+  {path: '/redirecionamento-4', redirect: {name: 'VendasComponent'}},
+  {path: '/redirecionamento-5', redirect: to => {
+    console.log(to)
+    return {name: 'vendasComponente'}
   }
+},
+{path: '/:catchAll(.*)*', component: PaginaNaoEncontrada}
 ]
 
 const router = createRouter({

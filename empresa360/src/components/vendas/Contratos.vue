@@ -2,15 +2,27 @@
   <h5>Contratos</h5>
 
   <router-link
-    class="btn btn-primary"
+    class="btn btn-primary m-2"
     :to="{ name: 'contratos', query: { leadId_like: 1 } }"
     >LeadID = 1</router-link
   >
   <router-link
-    class="btn btn-primary"
-    to="/home/vendas/contratos?servicosId_like=2"
-    >LeadID = 2</router-link
+    class="btn btn-primary m-2"
+    to="/home/vendas/contratos?servicoId_like=2"
+    >ServicoId = 2</router-link
   >
+
+  <router-link
+    class="btn btn-success m-2"
+    :to="{ name: 'contratos', query: { leadId_like: 1, servicoId: 2 } }"
+    >LeadID = 1 e servico id =2</router-link
+  >
+  <router-link
+    class="btn btn-success m-2"
+    to="/home/vendas/contratos?servicoId_like=2&leadId_like=2"
+    >ServicoId = 2</router-link
+  >
+
   <div class="row mt-5">
     <table class="table table-hover">
       <thead>
@@ -44,11 +56,30 @@ export default {
   data: () => ({
     parametroDeRelacionamento: "_expand=lead&_expand=servico",
   }),
+
   created() {
     this.getDadosApi(
       `http://localhost:3000/contratos?${this.parametroDeRelacionamento}`
     );
   },
+
+  beforeRouteUpdate(to, from, next) {
+    const queryParams = new URLSearchParams(to.query).toString();
+    const url = `http://localhost:3000/contratos?${this.parametroDeRelacionamento}&${queryParams}`;
+    this.getDadosApi(url);
+
+    console.log(
+      "Params: ",
+      to.params,
+      "searchParams ",
+      queryParams,
+      "URL : ",
+      url
+    );
+    next();
+  },
+
+  /*
   beforeRouteUpdate(to, from, next) {
     const queryParams = new URLSearchParams(to.query).toString();
     const url =
@@ -56,6 +87,6 @@ export default {
     console.log(url, queryParams);
     this.getDadosApi(url);
     next();
-  },
+  },*/
 };
 </script>
