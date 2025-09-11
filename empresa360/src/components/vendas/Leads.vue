@@ -18,7 +18,10 @@
           <td>{{ d.telefone }}</td>
           <td>
             <router-link
-              :to="{ name: 'lead', params: { id: d.id } }"
+              :to="{
+                name: 'lead',
+                params: { id: d.id, outroParametro: 'Teste-Outro-Parametro' },
+              }"
               clas="btn btn-sm btn-primary"
             >
               <i class="bi bi-pencil-square" style="cursor: pointer"></i

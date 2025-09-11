@@ -37,7 +37,7 @@ const routes = [
         path: 'leads', component: Leads, name:'leads',
       }, // localhost:8080/home/vendas/leads
       {
-        path: 'leads/:id', component: Lead, name: 'lead', alias :[ '/l/:id','/pessoa/:id', '/:id']
+        path: 'leads/:id/:outroParametro', props: true, component: Lead, name: 'lead', alias :[ '/l/:id/:outroParametro','/pessoa/:id/:outroParametro', '/:id/:outroParametro']
       }, // localhost:8080/home/vendas/leads/lead
         {
         path: 'contratos', component: Contratos , name:'contratos'

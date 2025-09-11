@@ -58,10 +58,24 @@
 import ApiMixin from "@/mixins/ApiMixin";
 export default {
   name: "Lead",
+  props: {
+    id: {
+      type: [String, Number],
+      required: true,
+    },
+    outroParametro: {
+      type: String,
+      required: false,
+    },
+  },
   mixins: [ApiMixin],
 
   created() {
-    this.getDadosApi(`http://localhost:3000/leads/${this.$route.params.id}`);
+    console.log(this.$route.params);
+    console.log("_________________________");
+    console.log(this.$props, this.id, this.outroParametro);
+
+    this.getDadosApi(`http://localhost:3000/leads/${this.id}`);
   },
 };
 </script>
