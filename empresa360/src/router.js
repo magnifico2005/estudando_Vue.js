@@ -111,23 +111,39 @@ const routes = [
 
 const router = createRouter({
   history: createWebHistory(), // 👈 precisa dos parênteses
+  scrollBehavior(to){
+   /* return {
+      left: 0 , top: 250
+    }*/
+   console.log("to hash  :  ",to.hash)
+
+    if(to.hash){
+      return{ el:  to.hash} // to.hash tem que corresponder há um elemento html
+      // fragmento de hash  = #secap_1 => id = secao_1
+
+
+    }
+    return{left:0 , top:0}
+  },
   routes
 })
 
 router.beforeEach((to)=>{
 if(to.meta.requerAutorizacao){
-  console.log("Validar acesso")
+//  console.log("Validar acesso")
 }else{
-  console.log("Apenas seguir a navegação")
+  //console.log("Apenas seguir a navegação")
 }
-console.log("destino", to.meta)
+//console.log("destino", to.meta)
 
 })
 
-router.afterEach((to,from)=>{
-  console.log("Rota executada, apoós a conclusão da navegação")
-  console.log("TO : " , to)
-  console.log("FROM : ",from)
+router.afterEach(()=>{
+//  console.log("Rota executada, apoós a conclusão da navegação")
+//  console.log("TO : " , to)
+  //console.log("FROM : ",from)
 })
-
+router.beforeResolve(()=>{
+//console.log("Guarda global beforeResolve")
+})
 export default router

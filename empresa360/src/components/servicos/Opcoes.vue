@@ -10,7 +10,10 @@ export default {
   name: "Opcoes",
   props: ["id"],
   created() {
-    console.log("parametro via props Opcoes", this.id);
+    //console.log("parametro via props Opcoes", this.id);
+  },
+  beforeRouteUpdate() {
+    console.log("guarda de componente B eforeRouteUpdate");
   },
 };
 </script>
