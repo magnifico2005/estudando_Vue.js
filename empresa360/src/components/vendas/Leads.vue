@@ -42,5 +42,11 @@ export default {
   created() {
     this.getDadosApi("http://localhost:3000/leads");
   },
+  beforeRouteEnter() {
+    console.log("Guarda de componente beforerouteEnter");
+  },
+  beforeRouteLeave() {
+    console.log("Guarda de componente beforRouteLeave");
+  },
 };
 </script>

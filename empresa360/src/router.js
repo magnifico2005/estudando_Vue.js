@@ -22,19 +22,22 @@ const routes = [
   {
     path: '/',
     component: Site,
+    meta:{requerAutorizacao: false},
       alias: '/app', 
       name:'home'
   },
 
   {
     path: '/home', // localhost:8080/home
-  //
+    meta:{requerAutorizacao: true},
     component: HomeView,
     children:[
    {path:'vendas' , component: VendasComponent , name:'vendas',
     children:[
       {
-        path: 'leads', component: Leads, name:'leads',
+        path: 'leads',
+        component: Leads,
+         name:'leads',
       }, // localhost:8080/home/vendas/leads
       {
         path: 'leads/:id/:outroParametro',
@@ -91,6 +94,7 @@ const routes = [
   },
   {
     path: '/login', // localhost:8080/login
+    meta:{requerAutorizacao: false, campo2: 'teste2', campo3:50},
     component: LoginView
   },
   {path: '/redirecionamento-1', redirect: '/home/servicos'},
@@ -110,5 +114,20 @@ const router = createRouter({
   routes
 })
 
+router.beforeEach((to)=>{
+if(to.meta.requerAutorizacao){
+  console.log("Validar acesso")
+}else{
+  console.log("Apenas seguir a navegação")
+}
+console.log("destino", to.meta)
+
+})
+
+router.afterEach((to,from)=>{
+  console.log("Rota executada, apoós a conclusão da navegação")
+  console.log("TO : " , to)
+  console.log("FROM : ",from)
+})
 
 export default router
