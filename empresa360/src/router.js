@@ -37,7 +37,19 @@ const routes = [
         path: 'leads', component: Leads, name:'leads',
       }, // localhost:8080/home/vendas/leads
       {
-        path: 'leads/:id/:outroParametro', props: true, component: Lead, name: 'lead', alias :[ '/l/:id/:outroParametro','/pessoa/:id/:outroParametro', '/:id/:outroParametro']
+        path: 'leads/:id/:outroParametro',
+         props: route =>{
+            console.log("rotaAtiva" , route)
+
+            let teste = route.query.idioma ? route.query.idioma : route.params.outroParametro
+            // implemantando uma logica para definir as props que serão submetidas para o componente routeado
+          return{
+            id:parseInt(route.params.id) +1,
+            outroParametro:teste
+          }
+
+         },
+          component: Lead, name: 'lead', alias :[ '/l/:id/:outroParametro','/pessoa/:id/:outroParametro', '/:id/:outroParametro']
       }, // localhost:8080/home/vendas/leads/lead
         {
         path: 'contratos', component: Contratos , name:'contratos'
@@ -49,9 +61,22 @@ const routes = [
    },
    { path: 'servicos', component:ServicosComponent, name:'servicos',
     children:[
-      {path: ':id', alias:'/s/:id', components:{default:Servico,indicadores: Indicadores,opcoes: Opcoes}, name:'servico'} 
-    ]
-    },
+      {path: ':id',
+        props:{
+          default: true,
+          indicadores: true,
+          opcoes: true,
+        } ,
+         alias:'/s/:id',
+          components:
+          {
+             default:Servico,
+             indicadores: Indicadores,
+             opcoes: Opcoes
+           },
+          name:'servico'
+      }]
+   },
  { path: 'dashboard', components: 
   {
   default: Dashboard,
