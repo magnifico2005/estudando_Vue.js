@@ -38,7 +38,9 @@ const routes = [
       }, // localhost:8080/home/vendas/leads
       {
         path: 'leads/:id/:outroParametro',
-         props: route =>{
+         props: true ,
+         /*
+         route =>{
             console.log("rotaAtiva" , route)
 
             let teste = route.query.idioma ? route.query.idioma : route.params.outroParametro
@@ -48,7 +50,7 @@ const routes = [
             outroParametro:teste
           }
 
-         },
+         },*/
           component: Lead, name: 'lead', alias :[ '/l/:id/:outroParametro','/pessoa/:id/:outroParametro', '/:id/:outroParametro']
       }, // localhost:8080/home/vendas/leads/lead
         {
